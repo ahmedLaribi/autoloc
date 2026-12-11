@@ -19,4 +19,8 @@ public interface IVehiculeService {
     List<Vehicule> rechercherTarifSuperieur(BigDecimal tarif);
     List<Vehicule> rechercherParMarqueEtStatut(String marque, StatutVehicule statut);
     List<Vehicule> consulterDisponiblesTriesParTarif();
+
+    List<Vehicule> getVehiculesByAgence(Long idAgence);
+
+    List<Object[]> countVehiculesByAgence();
 }

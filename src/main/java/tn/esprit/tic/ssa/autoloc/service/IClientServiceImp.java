@@ -2,8 +2,12 @@ package tn.esprit.tic.ssa.autoloc.service;
 
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 import tn.esprit.tic.ssa.autoloc.Repository.ClientRepository;
 import tn.esprit.tic.ssa.autoloc.entities.Client;
+import tn.esprit.tic.ssa.autoloc.dto.*;
+import tn.esprit.tic.ssa.autoloc.mapper.ClientMapper;
 
 import java.util.List;
 
@@ -12,10 +16,16 @@ import java.util.List;
 public class IClientServiceImp implements IClientService {
 
     private final ClientRepository clientRepository;
+    private final ClientMapper clientMapper;
 
     @Override
-    public Client ajouterClient(Client client) {
-        return clientRepository.save(client);
+    public ClientResponseDto ajouterClient(ClientRequestDto dto) {
+
+        Client client = clientMapper.toEntity(dto);
+
+        Client savedClient = clientRepository.save(client);
+
+        return clientMapper.toDto(savedClient);
     }
 
     @Override
@@ -29,8 +39,15 @@ public class IClientServiceImp implements IClientService {
     }
 
     @Override
-    public Client consulterClientById(Long idClient) {
-        return clientRepository.findById(idClient).orElse(null);
+    public ClientResponseDto consulterClientById(Long idClient) {
+
+        Client client = clientRepository.findById(idClient)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Client introuvable"
+                ));
+
+        return clientMapper.toDto(client);
     }
 
     @Override

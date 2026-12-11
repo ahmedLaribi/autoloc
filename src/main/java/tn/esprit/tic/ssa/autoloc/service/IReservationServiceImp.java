@@ -11,6 +11,12 @@ import java.util.List;
 @AllArgsConstructor
 public class IReservationServiceImp implements IReservationService {
 
+
+    @Override
+    public List<Reservation> getReservationsByClient(Long idClient) {
+        return reservationRepository.getReservationsByClient(idClient);
+    }
+
     private final ReservationRepository reservationRepository;
 
     @Override
@@ -31,6 +37,11 @@ public class IReservationServiceImp implements IReservationService {
     @Override
     public Reservation consulterReservationById(Long idReservation) {
         return reservationRepository.findById(idReservation).orElse(null);
+    }
+
+    @Override
+    public List<Object[]> countReservationsByClient() {
+        return reservationRepository.countReservationsByClient();
     }
 
     @Override

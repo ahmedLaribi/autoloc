@@ -77,8 +77,13 @@ public class IVehiculeServiceImp implements IVehiculeService {
         return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(StatutVehicule.DISPONIBLE);
     }
 
+    @Override
+    public List<Vehicule> getVehiculesByAgence(Long idAgence) {
+        return vehiculeRepository.getVehiculesByAgence(idAgence);
+    }
 
-@Scheduled(initialDelay = 5000, fixedRate = 60000)
+
+    @Scheduled(initialDelay = 5000, fixedRate = 60000)
 public void actualiserEtatVehicules() {
     List<Vehicule> vehicules = vehiculeRepository.findAll();
     log.info("[ACTUALISATION] Nombre total de véhicules : {}", vehicules.size());
@@ -95,4 +100,9 @@ public void genererRapportVehicules()  {
     log.info("Généré le : {}", LocalDateTime.now().format(FORMAT));
     log.info("========================================================");
 }
+
+    @Override
+    public List<Object[]> countVehiculesByAgence() {
+        return vehiculeRepository.countVehiculesByAgence();
+    }
 }
